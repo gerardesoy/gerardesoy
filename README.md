@@ -1,89 +1,83 @@
-# Gerard Esoy
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" />
+  <img alt="Gerard Esoy — Structural engineering profile banner featuring BeamSolver Free Body Diagram and Bending Moment Diagram" src="assets/hero-light.svg" width="100%" />
+</picture>
 
-<p align="left">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=15&duration=3200&pause=1200&color=94A3B8&vCenter=true&width=650&lines=Creator+of+BeamSolver+(beamsolver.app);Step-by-Step+Structural+Analysis+Engine;Computational+Mechanics+%26+Engineering+Tools" alt="Typing Header" />
-</p>
+<br />
 
-I built [**BeamSolver**](https://beamsolver.app) — a structural analysis engine that generates full, step-by-step mathematical derivations for determinate and indeterminate beams. Focused on computational mechanics and practical engineering software.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/terminal-dark.svg" />
+  <img alt="Terminal-style profile summary for gerardesoy" src="assets/terminal-light.svg" width="100%" />
+</picture>
+
+I build [**BeamSolver**](https://beamsolver.app) — a web-based structural analysis platform that turns complex beam problems into complete, step-by-step mathematical derivations instead of black-box numbers. I also produce visual mechanics explainers on TikTok ([`@natt_math`](https://www.tiktok.com/@natt_math)) and Instagram ([`@beamsolver`](https://www.instagram.com/beamsolver/)).
 
 ---
 
-## Featured Systems
+## Featured Engineering Systems
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>Beam Solver</h3>
-      <p><strong>Production Platform</strong> — <a href="https://beamsolver.app">beamsolver.app</a></p>
-      <p>A web-based structural analysis engine built for pedagogical transparency. Unlike commercial software (SkyCiv, STAAD) that acts as a black box spitting out final numbers, Beam Solver functions like a virtual professor—deriving complete, step-by-step mathematical solutions for complex beam problems.</p>
-      <ul>
-        <li><strong>Step-by-Step Analytical Solutions:</strong> Full line-by-line mathematical derivations covering:
-          <ul>
-            <li><strong>Equilibrium Equations:</strong> Global and segment equilibrium with free-body cuts to solve determinate reactions and internal stress resultants.</li>
-            <li><strong>Piecewise Equations:</strong> Segment-by-segment integration formulating exact shear V(x) and bending moment M(x) polynomial functions across every load discontinuity.</li>
-            <li><strong>Macaulay's Method:</strong> Direct closed-form deflection δ(x) and slope θ(x) equations using singularity brackets across multi-load spans without piecewise boundary matching.</li>
-            <li><strong>Three-Moment Equation (3ME):</strong> Continuous beam analysis supporting non-prismatic members with varying flexural rigidity (EI) and support settlement.</li>
-            <li><strong>Method of Superposition:</strong> Redundant force analysis for propped cantilevers and elastic spring supports.</li>
-            <li><strong>Fixed-End Moments (FEM):</strong> Standard and custom fixed-end moment derivations for continuous and restrained spans.</li>
-          </ul>
-        </li>
-        <li><strong>Determinate & Indeterminate Spans:</strong> Solves both statically determinate beams and indeterminate systems (propped cantilevers, fixed-fixed spans, and multi-span continuous beams) with full boundary compatibility.</li>
-        <li><strong>Compound Beam Breakdown:</strong> Automatically decomposes multi-hinge Gerber beams span-by-span, illustrating exactly how internal forces transfer between members.</li>
-        <li><strong>Advanced Structural Conditions:</strong> Handles variable flexural stiffness (stepped EI), sinking supports (support settlement), internal moment releases, and elastic spring foundations.</li>
-        <li><strong>Textbook Drafting Engine:</strong> Generates clean, clutter-free Free Body Diagrams adhering to civil engineering drafting standards with intelligent label placement.</li>
-        <li><strong>Stress Analysis:</strong> Computes flexural stresses and section properties for standard profiles (I-beams, pipes, solid rounds, and rectangular sections).</li>
-        <li><strong>Automated PDF Reports:</strong> Compiles the entire step-by-step derivation into a publication-ready PDF calculation sheet in one click.</li>
-      </ul>
-      <p>
-        <img src="https://img.shields.io/badge/Python-1e293b?style=flat-square&logo=python&logoColor=white" alt="Python" />
-        <img src="https://img.shields.io/badge/FastAPI-1e293b?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
-        <img src="https://img.shields.io/badge/Next.js-1e293b?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js" />
-        <img src="https://img.shields.io/badge/LaTeX-1e293b?style=flat-square&logo=latex&logoColor=white" alt="LaTeX" />
-      </p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>Soil Classifier (USCS)</h3>
-      <p><strong>Open Source Library</strong> — <a href="https://github.com/gerardesoy/soil-classifier-USCS-">ASTM D2487</a></p>
-      <p>Automated geotechnical soil classification implementing ASTM D2487 specifications for engineering soil evaluation.</p>
-      <ul>
-        <li><strong>Standardized Logic:</strong> Deterministic decision tree parsing particle size distribution curves and Atterberg limits.</li>
-        <li><strong>Boundary Criteria:</strong> Full support for dual-symbol classifications and the plasticity chart "hatched zone" (CL-ML).</li>
-        <li><strong>Engineering Validation:</strong> Verified against standard civil engineering geotechnical laboratory benchmarks.</li>
-      </ul>
-      <p>
-        <img src="https://img.shields.io/badge/Python-1e293b?style=flat-square&logo=python&logoColor=white" alt="Python" />
-        <img src="https://img.shields.io/badge/Geotechnical-1e293b?style=flat-square" alt="Geotech" />
-        <img src="https://img.shields.io/badge/ASTM%20D2487-1e293b?style=flat-square" alt="ASTM" />
-      </p>
-    </td>
-  </tr>
-</table>
+### [BeamSolver](https://beamsolver.app) — Production Platform
+
+> Live deployment on Railway (`0cfdad6` · PR #49, December 30, 2026) · `2,095+` registered accounts as of the December 18, 2026 snapshot · Next.js 16.4.6, React 19, FastAPI, SymPy, NumPy/SciPy, KaTeX, Plotly, headless LaTeX (`pdflatex`).
+
+Built for civil engineering students, educators, and structural engineers who need verifiable intermediate steps alongside numerical accuracy.
+
+| Category | Shipped Capabilities |
+| :--- | :--- |
+| **Statics & Indeterminate Analysis** | Global and span-by-span Gerber substructure equilibrium, Three-Moment Equation (3ME), Method of Superposition / Consistent Deformations (Force Method), Fixed-End Moments (FEM), and **Moment Distribution Method (Hardy Cross)** with standard (`4EI/L`) and modified (`3EI/L`) stiffness. |
+| **Slope & Deflection Methods** | **Macaulay's Singularity Functions** (interactive term explanations + evaluate-at-`x` bracket check), **Piecewise Equation Method**, **Conjugate Beam Method** (including floating free-free dual beams for fixed-fixed spans), **Area-Moment Method (AMM)** (elastic-curve tangent sketch & `M/EI` by parts; max-deflection UI in progress), and **Virtual Work / Unit Load Method** — with indeterminate beam support across Virtual Work, Conjugate Beam, and Area-Moment. |
+| **Advanced Modeling** | Simply supported, cantilever, overhanging, propped cantilever, fixed-fixed, multi-span continuous, and compound Gerber beams with internal hinges, stepped non-prismatic `EI` zones, support settlements, translational springs, cross-sectional flexural & shear stress calculations, and automatic `E`/`EI` conversion across `Metric_kN`, `Metric_N`, `US_kips`, and `US_lb`. |
+| **1:1 PDF Solution Manual** | Server-side Latin Modern `pdflatex` export matching live-site diagrams 1:1 — vector Free Body Diagrams, 4-panel `V/M/θ/δ` plots, Virtual Work section-cut FBDs, Conjugate Beam & Area-Moment sketches, non-bold numbers, dual `mm`/`in` deflection, and explicit SVG overbars (`R̄`, `M̄`, `V̄`, `w̄`). |
+| **Platform & Workflow** | Interactive `TextbookFbd` vector drafting, 4-tier randomized Practice Mode, real-time point inspection, shareable URL/JSON configurations, Clerk auth, and 5-hour rolling Free/Pro tiers with 2-device session protection. |
+
+<sub>*Note: BeamSolver is also the subject of my undergraduate BSCE thesis, framed as a proposed-development study and documented separately from the live production platform.*</sub>
+
+---
+
+### [Soil Classifier (USCS)](https://github.com/gerardesoy/soil-classifier-USCS-) — Open Source (`MIT`)
+
+Automated geotechnical soil classification implementing **ASTM D2487** in Python, Streamlit, and Matplotlib.
+
+- **Decision Logic:** Parses sieve analysis (particle-size distribution) and Atterberg limits against standardized criteria (Das, 8th ed., Table 5.2 / Figure 5.3).
+- **Boundary Handling:** Supports dual symbols (`SW-SM`, `SP-SC`), the plasticity-chart hatched zone (`CL-ML`), and organic soil detection using oven-dried liquid limits.
+- **Visualization:** Interactive plasticity chart plotting specimens directly against the A-Line and U-Line.
+
+---
+
+### Visual Mechanics & Engineering Media
+
+- **[TikTok `@natt_math`](https://www.tiktok.com/@natt_math)** (`21k+` followers) — Vertical structural mechanics and mathematics explainers rendered programmatically with **Manim CE v0.19**, `anastruct`, and **MiKTeX**.
+- **[Instagram `@beamsolver`](https://www.instagram.com/beamsolver/)** — Narrated step-by-step beam analysis Reels produced with **HyperFrames** and authentic `TextbookFbd` vector exports.
+
+---
+
+## Contributions Reimagined
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/contrib-city-dark.svg" />
+  <img alt="Isometric 3D GitHub contribution skyline for gerardesoy: 1,051 contributions in the last 12 months" src="assets/contrib-city-light.svg" width="100%" />
+</picture>
+
+<br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/contrib-activity-dark.svg" />
+  <img alt="Last 90 days GitHub contribution activity curve and 2026 monthly totals for gerardesoy" src="assets/contrib-activity-light.svg" width="100%" />
+</picture>
 
 ---
 
 ## Technical Scope
 
-<p align="left">
-  <img src="https://img.shields.io/badge/Structural_Mechanics-1e293b?style=flat-square" alt="Mechanics" />
-  <img src="https://img.shields.io/badge/Determinate_%26_Indeterminate_Analysis-1e293b?style=flat-square" alt="Indeterminate" />
-  <img src="https://img.shields.io/badge/Finite_Element_Analysis_(1D_DSM)-1e293b?style=flat-square" alt="FEA" />
-  <img src="https://img.shields.io/badge/Euler--Bernoulli_Theory-1e293b?style=flat-square" alt="Euler" />
-  <img src="https://img.shields.io/badge/Geotechnical_Classification-1e293b?style=flat-square" alt="Geotech" />
-  <img src="https://img.shields.io/badge/SymPy-1e293b?style=flat-square&logo=sympy&logoColor=white" alt="SymPy" />
-  <img src="https://img.shields.io/badge/NumPy-1e293b?style=flat-square&logo=numpy&logoColor=white" alt="NumPy" />
-  <img src="https://img.shields.io/badge/SciPy-1e293b?style=flat-square&logo=scipy&logoColor=white" alt="SciPy" />
-  <img src="https://img.shields.io/badge/TypeScript-1e293b?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-</p>
+| Domain | Focus Areas & Tools |
+| :--- | :--- |
+| **Structural & Geotechnical** | Euler-Bernoulli Beam Theory · Direct Stiffness Method (1D FEM) · Macaulay Singularity Functions · Hardy Cross MDM · Conjugate Beam · Area-Moment · Virtual Work · ASTM D2487 |
+| **Computation & Backend** | Python 3.10 · FastAPI · Pydantic · SymPy · NumPy · SciPy · `mpmath` · `pdflatex` (Latin Modern) · CairoSVG · SQLite WAL |
+| **Frontend & Visualization** | Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · KaTeX · Plotly · Custom Vector SVG Drafting |
+| **Infrastructure & Media** | Docker · Railway · Cloudflare DNS · Clerk · Manim CE · `anastruct` · HyperFrames |
 
 ---
 
-## Connect & Platforms
+## Links
 
-<p align="left">
-  <a href="https://beamsolver.app">
-    <img src="https://img.shields.io/badge/Platform-beamsolver.app-0f172a?style=flat-square&logo=googlechrome&logoColor=white" alt="Beam Solver" />
-  </a>
-  <a href="https://www.tiktok.com/@natt_math">
-    <img src="https://img.shields.io/badge/TikTok-@natt__math-0f172a?style=flat-square&logo=tiktok&logoColor=white" alt="TikTok" />
-  </a>
-</p>
+[beamsolver.app](https://beamsolver.app) · [BeamSolver Workspace](https://beamsolver.app/solver) · [Soil Classifier (USCS)](https://github.com/gerardesoy/soil-classifier-USCS-) · [TikTok `@natt_math`](https://www.tiktok.com/@natt_math) · [Instagram `@beamsolver`](https://www.instagram.com/beamsolver/)

@@ -1,0 +1,87 @@
+name: Update Profile SVGs
+
+on:
+  schedule:
+    # Daily at 00:30 UTC (08:30 PHT)
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch GitHub contribution calendar
+        env:
+          # Optional: add a repository secret CONTRIB_TOKEN (classic PAT with read:user
+          # or fine-grained token) to include private contributions in the SVG totals.
+          # Without it, GITHUB_TOKEN reads public contributions only.
+          GH_TOKEN: ${{ secrets.CONTRIB_TOKEN || secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          query = """
+          query($login: String!) {
+            user(login: $login) {
+              createdAt
+              contributionsCollection {
+                totalCommitContributions
+                restrictedContributionsCount
+                contributionCalendar {
+                  totalContributions
+                  weeks {
+                    contributionDays {
+                      contributionCount
+                      date
+                      weekday
+                      color
+                    }
+                  }
+                }
+              }
+            }
+          }
+          """
+          payload = json.dumps({
+              "query": query,
+              "variables": {"login": os.environ["USERNAME"]},
+          }).encode("utf-8")
+          req = urllib.request.Request(
+              "https://api.github.com/graphql",
+              data=payload,
+              headers={
+                  "Authorization": f"bearer {os.environ['GH_TOKEN']}",
+                  "Content-Type": "application/json",
+                  "User-Agent": "profile-svg-updater",
+              },
+          )
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              body = json.loads(resp.read().decode("utf-8"))
+          with open("/tmp/gh_calendar.json", "w", encoding="utf-8") as f:
+              json.dump(body["data"]["user"], f, indent=2)
+          PY
+
+      - name: Regenerate dual-theme SVGs
+        run: |
+          python scripts/build_profile_assets.py --calendar /tmp/gh_calendar.json --out assets
+
+      - name: Commit updated assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/*.svg
+          if git diff --cached --quiet; then
+            echo "No SVG changes."
+          else
+            git commit -m "chore(profile): refresh contribution SVGs [skip ci]"
+            git push
+          fi
